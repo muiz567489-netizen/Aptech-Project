@@ -1,0 +1,6 @@
+{
+  "name": "Alpine Ascents",
+  "description": "Mountaineering encyclopedia, expedition history, techniques, safety guidelines, records, media gallery, and interactive global climbing clubs map.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

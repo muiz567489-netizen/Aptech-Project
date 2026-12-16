@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alpine Ascents — Mountaineering Portal &amp; Expedition Guide</title>
+    <meta
+      name="description"
+      content="Mountaineering encyclopedia, expedition history, climbing styles, techniques, sheltering, hazards, records, global climbing clubs map, media gallery, and safety guidelines."
+    />
+    <meta property="og:title" content="Alpine Ascents — Mountaineering Portal &amp; Expedition Guide" />
+    <meta
+      property="og:description"
+      content="Explore mountaineering history, techniques, global clubs on Google Maps, records, and alpine safety guidelines."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts (Fraunces display serif + Plus Jakarta Sans + JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS & Bootstrap Icons (CDN) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+
+    <!-- Custom CSS Stylesheet (Loaded AFTER Bootstrap so custom styles apply cleanly) -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Google Maps Quota Notice (Hidden unless API quota is reached) -->
+    <div id="gmp-quota-banner" class="aa-quota-banner d-none" role="alert" aria-live="polite">
+      <span>
+        Google Maps Platform quota reached. If you are the app owner, visit
+        <a
+          href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="fw-semibold text-decoration-underline"
+        >
+          maps developer site
+        </a>
+        for instructions to update your account.
+      </span>
+      <button
+        type="button"
+        id="dismiss-quota-banner"
+        class="btn btn-sm btn-link text-reset p-0 ms-3"
+        aria-label="Dismiss notice"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <!-- 1. TOP NAVIGATION BAR -->
+    <header class="aa-header sticky-top">
+      <div id="aa-scroll-progress" class="aa-scroll-progress" aria-hidden="true"></div>
+      <nav class="navbar navbar-expand-lg" aria-label="Primary navigation">
+        <div class="container-xl aa-container">
+          <!-- Website Logo Name -->
+          <a class="navbar-brand aa-brand" href="#hero" data-nav="hero">Alpine Ascents</a>
+
+          <button
+            class="navbar-toggler aa-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i class="bi bi-list fs-4"></i>
+          </button>
+
+          <div class="collapse navbar-collapse justify-content-between" id="mainNavbar">
+            <!-- Navigation Links -->
+            <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-2">
+              <li class="nav-item dropdown aa-fade-dropdown">
+                <a
+                  class="nav-link aa-nav-link dropdown-toggle is-active"
+                  href="#knowledge"
+                  id="knowledgeDropdown"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  data-nav="knowledge"
+                >
+                  Mountaineering
+                </a>
+                <ul class="dropdown-menu aa-dropdown-menu" aria-labelledby="knowledgeDropdown">
+                  <li><a class="dropdown-item aa-dropdown-item" href="#knowledge" data-topic="history">01. History</a></li>
+                  <li><a class="dropdown-item aa-dropdown-item" href="#knowledge" data-topic="styles">02. Types &amp; Styles</a></li>
+                  <li><a class="dropdown-item aa-dropdown-item" href="#knowledge" data-topic="techniques">03. Techniques</a></li>
+                  <li><a class="dropdown-item aa-dropdown-item" href="#knowledge" data-topic="sheltering">04. Sheltering</a></li>
+                  <li><a class="dropdown-item aa-dropdown-item" href="#knowledge" data-topic="hazards">05. Hazards</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link aa-nav-link" href="#records" data-nav="records">Records</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link aa-nav-link" href="#clubs" data-nav="clubs">Clubs &amp; Map</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link aa-nav-link" href="#gallery" data-nav="gallery">Gallery</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link aa-nav-link" href="#developments" data-nav="developments">Developments</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link aa-nav-link" href="#guidelines" data-nav="guidelines">Guidelines</a>
+              </li>
+            </ul>
+
+            <!-- Top-Right Visitor Count beside Logo Image -->
+            <div class="aa-top-right d-flex align-items-center gap-3 mt-3 mt-lg-0">
+              <div class="aa-visitor-lockup" title="Total Expedition Portal Visitors">
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect width='36' height='36' rx='9' fill='%230F172A'/%3E%3Cpath d='M7 26L15.2 11.5L19.8 19.2L23.2 14.2L29 26H7Z' fill='%23F8FAFC'/%3E%3Cpath d='M15.2 11.5L17.6 15.6L15.1 17.1L12.9 15.5L15.2 11.5Z' fill='%23D97706'/%3E%3C/svg%3E"
+                  alt="Alpine Ascents Crest Logo"
+                  width="32"
+                  height="32"
+                  class="aa-crest-img"
+                />
+                <div class="aa-visitor-meta">
+                  <span class="aa-visitor-label">Visitors</span>
+                  <span id="visitor-count" class="aa-visitor-num tabular-nums">14,280</span>
+                </div>
+              </div>
+              <a href="#expedition-form" class="btn aa-btn-primary btn-sm" data-nav="guidelines">
+                Plan Ascent
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 2. HERO BANNER -->
+      <section id="hero" class="aa-hero-section">
+        <div class="container-xl aa-container">
+          <div class="aa-hero-frame">
+            <div class="row g-4 align-items-stretch">
+              <div class="col-lg-6 d-flex flex-column justify-content-between py-lg-2">
+                <div>
+                  <p class="aa-kicker aa-hero-anim mb-3" style="--anim-order: 1">International Guiding Standards · Since 1986</p>
+                  <h1 class="aa-hero-title aa-hero-anim mb-3" style="--anim-order: 2">
+                    Guiding Climbers to <em class="aa-accent-word">High Peaks</em> Safely
+                  </h1>
+                  <p class="aa-lead aa-hero-anim mb-4" style="--anim-order: 3">
+                    Alpine Ascents connects aspiring and seasoned mountaineers with proven alpine techniques, historical benchmarks, safety protocols, and certified clubs across six continents.
+                  </p>
+                  <div class="d-flex flex-wrap align-items-center gap-3 mb-4 aa-hero-anim" style="--anim-order: 4">
+                    <a href="#knowledge" class="btn aa-btn-primary aa-btn-lg" data-nav="knowledge">
+                      Explore Mountaineering
+                      <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    <a href="#clubs" class="btn aa-btn-outline aa-btn-lg" data-nav="clubs">
+                      Locate Climbing Clubs
+                    </a>
+                  </div>
+                </div>
+
+                <!-- 4 Key Numbers -->
+                <div class="row g-3 pt-3 aa-hairline-top aa-hero-anim" style="--anim-order: 5">
+                  <div class="col-6 col-sm-3">
+                    <div class="aa-stat-val tabular-nums" data-count-to="8848" data-count-suffix=" m">8,848 m</div>
+                    <div class="aa-stat-label">Summit Ceiling</div>
+                  </div>
+                  <div class="col-6 col-sm-3">
+                    <div class="aa-stat-val tabular-nums" data-count-to="6">6</div>
+                    <div class="aa-stat-label">Continents</div>
+                  </div>
+                  <div class="col-6 col-sm-3">
+                    <div class="aa-stat-val tabular-nums" data-count-to="5" data-count-suffix=" Core">5 Core</div>
+                    <div class="aa-stat-label">Field Disciplines</div>
+                  </div>
+                  <div class="col-6 col-sm-3">
+                    <div class="aa-stat-val tabular-nums">24/7</div>
+                    <div class="aa-stat-label">Safety Dispatch</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hero Picture from /pictures/ folder -->
+              <div class="col-lg-6">
+                <div class="aa-hero-media-wrap aa-hero-media-anim h-100">
+                  <img
+                    id="aa-hero-parallax-img"
+                    src="public/pictures/hero.jpg"
+                    alt="Mountaineer overlooking vast snow-capped Himalayan and Alpine peaks at golden hour"
+                    class="aa-hero-img"
+                    decoding="async"
+                    fetchpriority="high"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div class="aa-hero-scrim"></div>
+                  <div class="aa-hero-top-chip aa-hero-card-anim" style="--anim-order: 3">
+                    <span class="aa-chip-kicker">Alpine Benchmark</span>
+                    <span class="aa-chip-metric tabular-nums">4,808 m · Mont Blanc</span>
+                  </div>
+                  <div class="aa-hero-floating-card aa-hero-card-anim aa-tilt-card" style="--anim-order: 4">
+                    <div class="aa-floating-meta">Khumbu &amp; Alpine Corridor · Field Manual</div>
+                    <div class="d-flex align-items-end justify-content-between gap-3 mt-1">
+                      <div>
+                        <h2 class="aa-floating-title mb-1">High-Altitude Readiness</h2>
+                        <p class="aa-floating-sub mb-0">
+                          Acclimatization schedules, glacier rope craft &amp; weather windows.
+                        </p>
+                      </div>
+                      <a href="#guidelines" class="aa-circle-arrow" aria-label="Jump to safety guidelines">
+                        <i class="bi bi-arrow-up-right"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MOUNTAINEERING ENCYCLOPEDIA (5 Topics loaded from /data/knowledge.json) -->
+      <section id="knowledge" class="aa-section">
+        <div class="container-xl aa-container">
+          <div class="row align-items-end justify-content-between g-3 mb-4">
+            <div class="col-lg-6">
+              <p class="aa-kicker mb-2">Mountaineering Encyclopedia</p>
+              <h2 class="aa-section-title mb-0">Five Pillars of Mountain Craft</h2>
+            </div>
+            <div class="col-lg-6 d-flex justify-content-lg-end">
+              <div id="knowledge-tabs" class="aa-segmented-tabs" role="tablist" aria-label="Mountaineering topics"></div>
+            </div>
+          </div>
+
+          <div id="knowledge-stage" class="aa-knowledge-stage aa-fade-panel">
+            <div class="row g-4 align-items-stretch">
+              <div class="col-lg-5">
+                <div class="aa-media-card h-100">
+                  <img
+                    id="knowledge-img"
+                    src="public/pictures/gear.jpg"
+                    alt="Mountaineering subject visual"
+                    class="aa-cover-img"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div class="aa-media-scrim"></div>
+                  <div class="aa-media-caption">
+                    <span id="knowledge-eyebrow" class="aa-caption-meta">Evolution of Alpinism</span>
+                    <p id="knowledge-img-caption" class="mb-0 mt-1"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <div class="aa-surface-panel h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <h3 id="knowledge-title" class="aa-panel-title mb-2"></h3>
+                    <p id="knowledge-summary" class="aa-body-muted mb-4"></p>
+                  </div>
+                  <div id="knowledge-highlights" class="row g-3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MOUNTAINEERING RECORDS (Loaded from /data/records.json) -->
+      <section id="records" class="aa-section aa-section-navy">
+        <div class="container-xl aa-container">
+          <div class="row align-items-end justify-content-between g-3 mb-4">
+            <div class="col-lg-5">
+              <p class="aa-kicker aa-kicker-light mb-2">Verified Benchmarks</p>
+              <h2 class="aa-section-title text-white mb-0">World Mountaineering Records</h2>
+            </div>
+            <div class="col-lg-7">
+              <div class="d-flex flex-wrap gap-2 justify-content-lg-end align-items-center">
+                <div class="aa-segmented-tabs aa-segmented-dark" id="record-filters" role="group" aria-label="Filter records">
+                  <button type="button" class="aa-tab-btn is-active" data-record-cat="All">All</button>
+                  <button type="button" class="aa-tab-btn" data-record-cat="Eight-Thousanders">8,000ers</button>
+                  <button type="button" class="aa-tab-btn" data-record-cat="Speed">Speed</button>
+                  <button type="button" class="aa-tab-btn" data-record-cat="Milestones">Milestones</button>
+                </div>
+                <div class="aa-search-box">
+                  <i class="bi bi-search"></i>
+                  <input
+                    type="search"
+                    id="record-search"
+                    class="form-control aa-search-input"
+                    placeholder="Search peak or climber..."
+                    aria-label="Search mountaineering records"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="aa-records-card">
+            <div class="table-responsive">
+              <table class="table aa-records-table align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col">Record</th>
+                    <th scope="col">Peak / Region</th>
+                    <th scope="col">Holder</th>
+                    <th scope="col">Benchmark</th>
+                    <th scope="col">Year</th>
+                  </tr>
+                </thead>
+                <tbody id="records-tbody"></tbody>
+              </table>
+            </div>
+            <div id="records-empty" class="text-center py-4 text-white-50 d-none">
+              No matching mountaineering records found. Try another search term.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CLUBS, GOOGLE MAPS & SUCCESS STORIES (Loaded from /data/clubs.json) -->
+      <section id="clubs" class="aa-section">
+        <div class="container-xl aa-container">
+          <div class="row align-items-end justify-content-between g-3 mb-4">
+            <div class="col-lg-7">
+              <p class="aa-kicker mb-2">Global Expeditions &amp; GeoLocation</p>
+              <h2 class="aa-section-title mb-2">Mountaineering Organizations &amp; Clubs</h2>
+              <p class="aa-body-muted mb-0">
+                Explore certified alpine clubs worldwide on the interactive map, or use HTML5 Geolocation to find the closest expedition hub to your current coordinates.
+              </p>
+            </div>
+            <div class="col-lg-5 d-flex flex-wrap gap-2 justify-content-lg-end">
+              <button type="button" id="locate-nearest-btn" class="btn aa-btn-primary">
+                <i class="bi bi-crosshair me-2"></i>Locate Me &amp; Nearest Club
+              </button>
+              <button type="button" id="reset-map-btn" class="btn aa-btn-outline">Reset Global View</button>
+            </div>
+          </div>
+
+          <div id="geo-club-feedback" class="aa-inline-notice d-none mb-3" role="status"></div>
+
+          <div class="row g-4 align-items-stretch mb-5">
+            <div class="col-lg-5">
+              <div class="aa-club-list-wrap h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="fw-semibold text-dark">Certified Organizations</span>
+                  <select id="club-region-filter" class="form-select form-select-sm w-auto aa-select" aria-label="Filter clubs by continent">
+                    <option value="All">All Regions</option>
+                    <option value="North America">North America</option>
+                    <option value="Europe">Europe</option>
+                    <option value="Asia">Asia</option>
+                    <option value="Oceania">Oceania</option>
+                    <option value="South America">South America</option>
+                  </select>
+                </div>
+                <div id="clubs-list" class="d-flex flex-column gap-2"></div>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="aa-map-shell h-100">
+                <div id="clubs-map" class="aa-map-canvas" aria-label="Interactive Google Map of mountaineering clubs"></div>
+                <div id="map-fallback-overlay" class="aa-map-fallback d-none">
+                  <i class="bi bi-geo-alt fs-2 mb-2"></i>
+                  <h3 class="h6 fw-bold mb-1">Interactive Map Ready</h3>
+                  <p class="small text-muted mb-0" id="map-fallback-msg">
+                    Select any climbing club on the left to view coordinates and expedition programs.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Organized Camp Success Stories -->
+          <div class="pt-3 aa-hairline-top">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+              <div>
+                <p class="aa-kicker mb-1">Field Reports</p>
+                <h3 class="aa-panel-title mb-0">Organized Camp Success Stories</h3>
+              </div>
+              <span class="aa-muted-meta">Verified team dispatches · 2025 Season</span>
+            </div>
+            <div id="success-stories-grid" class="row g-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PHOTO & VIDEO GALLERY (Loaded from /data/media_developments.json) -->
+      <section id="gallery" class="aa-section aa-section-tinted">
+        <div class="container-xl aa-container">
+          <div class="row align-items-end justify-content-between g-3 mb-4">
+            <div class="col-lg-6">
+              <p class="aa-kicker mb-2">Visual Field Archive</p>
+              <h2 class="aa-section-title mb-0">Expedition Gallery &amp; Training Briefings</h2>
+            </div>
+            <div class="col-lg-6 d-flex justify-content-lg-end">
+              <div class="aa-segmented-tabs" id="gallery-filters" role="group" aria-label="Filter gallery media">
+                <button type="button" class="aa-tab-btn is-active" data-media-type="all">All Media</button>
+                <button type="button" class="aa-tab-btn" data-media-type="photo">Photographs</button>
+                <button type="button" class="aa-tab-btn" data-media-type="video">Video Briefings</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="gallery-grid" class="row g-4 aa-fade-panel"></div>
+        </div>
+      </section>
+
+      <!-- 7. LATEST DEVELOPMENTS -->
+      <section id="developments" class="aa-section">
+        <div class="container-xl aa-container">
+          <div class="row align-items-end justify-content-between g-3 mb-4">
+            <div class="col-lg-7">
+              <p class="aa-kicker mb-2">Innovation &amp; Alpine Science</p>
+              <h2 class="aa-section-title mb-0">Latest Developments in Mountaineering</h2>
+            </div>
+            <div class="col-lg-5 text-lg-end">
+              <span class="aa-muted-meta">Materials · Telemetry · Snowpack AI · Sustainability</span>
+            </div>
+          </div>
+          <div id="developments-grid" class="row g-4"></div>
+        </div>
+      </section>
+
+      <!-- 8. GENERAL GUIDELINES, CHECKLIST & INQUIRY FORM -->
+      <section id="guidelines" class="aa-section aa-section-tinted">
+        <div class="container-xl aa-container">
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-7">
+              <p class="aa-kicker mb-2">Standard Operating Principles</p>
+              <h2 class="aa-section-title mb-3">General Mountaineering Guidelines</h2>
+              <p class="aa-body-muted mb-4">
+                Sound judgment and methodical preparation govern every safe ascent. Review these six foundational protocols before committing to alpine terrain.
+              </p>
+              <div id="guidelines-list" class="row g-3"></div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="aa-surface-panel mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h3 class="h5 fw-bold mb-0">Pre-Climb Readiness Check</h3>
+                  <span id="checklist-progress-label" class="aa-mono-metric tabular-nums">0 / 5 Ready</span>
+                </div>
+                <div
+                  id="checklist-progressbar"
+                  class="progress aa-progress mb-3"
+                  role="progressbar"
+                  aria-label="Readiness progress"
+                  aria-valuenow="0"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                >
+                  <div id="checklist-progress-bar" class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div id="readiness-checklist" class="d-flex flex-column gap-2">
+                  <label class="aa-check-item">
+                    <input type="checkbox" class="form-check-input aa-readiness-box" />
+                    <span>UIAA helmet, harness &amp; dual locking carabiners inspected</span>
+                  </label>
+                  <label class="aa-check-item">
+                    <input type="checkbox" class="form-check-input aa-readiness-box" />
+                    <span>Crampons fitted to boots &amp; ice axe leash secured</span>
+                  </label>
+                  <label class="aa-check-item">
+                    <input type="checkbox" class="form-check-input aa-readiness-box" />
+                    <span>3-antenna avalanche transceiver, shovel &amp; probe packed</span>
+                  </label>
+                  <label class="aa-check-item">
+                    <input type="checkbox" class="form-check-input aa-readiness-box" />
+                    <span>48-hour mountain weather &amp; avalanche bulletin checked</span>
+                  </label>
+                  <label class="aa-check-item">
+                    <input type="checkbox" class="form-check-input aa-readiness-box" />
+                    <span>Float plan &amp; turnaround time shared with base contact</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="expedition-form" class="aa-dark-form-card">
+                <h3 class="h5 fw-bold text-white mb-1">Request Expedition Briefing</h3>
+                <p class="small text-white-50 mb-3">
+                  Connect with a certified club or request a skill-assessment syllabus.
+                </p>
+                <form id="inquiry-form" novalidate>
+                  <div class="mb-2">
+                    <label for="climberName" class="form-label small text-white-50">Full Name</label>
+                    <input type="text" class="form-control aa-dark-input" id="climberName" required placeholder="Elena Rostova" />
+                  </div>
+                  <div class="mb-2">
+                    <label for="climberEmail" class="form-label small text-white-50">Email Address</label>
+                    <input type="email" class="form-control aa-dark-input" id="climberEmail" required placeholder="elena@example.com" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="climberFocus" class="form-label small text-white-50">Target Discipline</label>
+                    <select class="form-select aa-dark-input" id="climberFocus" required>
+                      <option value="">Select training focus...</option>
+                      <option value="Glacier Travel & Self-Arrest">Glacier Travel &amp; Self-Arrest</option>
+                      <option value="Alpine Style Mixed Climbing">Alpine Style Mixed Climbing</option>
+                      <option value="High-Altitude Expedition Prep">High-Altitude Expedition Prep</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn aa-btn-amber w-100">Submit Inquiry</button>
+                  <div id="inquiry-feedback" class="small mt-2 d-none" role="status"></div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. FOOTER -->
+    <footer class="aa-footer">
+      <div class="container-xl aa-container">
+        <div class="row g-4 align-items-center justify-content-between">
+          <div class="col-md-5">
+            <div class="aa-brand text-white mb-1">Alpine Ascents</div>
+            <p class="small text-white-50 mb-0">
+              Comprehensive mountaineering education, safety standards, and global climbing club directory.
+            </p>
+          </div>
+          <div class="col-md-7 d-flex flex-wrap gap-4 justify-content-md-end small">
+            <a href="#knowledge" class="aa-footer-link">Mountaineering</a>
+            <a href="#records" class="aa-footer-link">Records</a>
+            <a href="#clubs" class="aa-footer-link">Clubs &amp; Map</a>
+            <a href="#gallery" class="aa-footer-link">Gallery</a>
+            <a href="#developments" class="aa-footer-link">Developments</a>
+            <a href="#guidelines" class="aa-footer-link">Guidelines</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 10. CONTINUOUS SCROLLING BOTTOM TICKER (Date, Time & Geolocation) -->
+    <aside class="aa-bottom-ticker" aria-label="Live date, time, and location ticker">
+      <div class="aa-ticker-control">
+        <button type="button" id="ticker-gps-btn" class="aa-ticker-btn" title="Refresh HTML5 Geolocation">
+          <i class="bi bi-geo-alt-fill me-1"></i>GPS
+        </button>
+      </div>
+      <div class="aa-ticker-viewport">
+        <div id="ticker-track" class="aa-ticker-track">
+          <span class="aa-ticker-segment" id="ticker-text-a"></span>
+          <span class="aa-ticker-segment" id="ticker-text-b" aria-hidden="true"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- POPUP MODAL (Used for Photos, Video Briefings & Camp Reports) -->
+    <div class="modal fade" id="aaDetailModal" tabindex="-1" aria-labelledby="aaModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content aa-modal-content">
+          <div class="modal-header border-0 pb-2">
+            <div>
+              <div id="aaModalKicker" class="aa-kicker mb-1"></div>
+              <h2 class="modal-title h5 fw-bold mb-0" id="aaModalTitle"></h2>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body pt-2" id="aaModalBody"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS (CDN, includes Popper for dropdowns & modals) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Local Data & Main JavaScript File (Works directly via file://) -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
